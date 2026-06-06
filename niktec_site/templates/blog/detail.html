@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ post.title }} — Niktec Blog{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:120px;">
+  <div class="container" style="max-width:800px;">
+    <div class="breadcrumb">
+      <a href="/">Home</a> <span>/</span>
+      <a href="{% url 'blog:list' %}">Blog</a> <span>/</span>
+      {{ post.title|truncatewords:6 }}
+    </div>
+
+    {% if post.category %}
+    <span class="tag" style="margin-bottom:20px;display:inline-block;">{{ post.category.name }}</span>
+    {% endif %}
+
+    <h1 class="blog-detail__title">{{ post.title }}</h1>
+    <div class="blog-detail__meta">
+      <span>By {{ post.author.get_full_name|default:post.author.username }}</span>
+      &nbsp;·&nbsp;
+      <span>{{ post.published_at|date:"d M Y" }}</span>
+      &nbsp;·&nbsp;
+      <span>{{ post.views }} views</span>
+    </div>
+
+    {% if post.get_cover %}
+    <img src="{{ post.get_cover }}" alt="{{ post.title }}" class="blog-detail__cover">
+    {% endif %}
+
+    <div class="blog-detail__content">
+      {{ post.content|linebreaks }}
+    </div>
+
+    {% if post.get_tag_list %}
+    <div style="margin-top:40px;display:flex;flex-wrap:wrap;gap:8px;">
+      {% for tag in post.get_tag_list %}
+      <span class="tag">{{ tag }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div style="margin-top:56px;padding-top:40px;border-top:1px solid var(--border);display:flex;gap:16px;flex-wrap:wrap;">
+      <a href="{% url 'blog:list' %}" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+      <a href="{% url 'core:contact' %}" class="btn btn-primary" target="_blank">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+{% if related %}
+<section class="section section--alt">
+  <div class="container">
+    <span class="section-tag">// related articles</span>
+    <h2 class="section-title" style="font-size:1.6rem;">More to Read</h2>
+    <div class="blog-grid">
+      {% for r in related %}
+      <a href="{% url 'blog:detail' r.slug %}" class="card blog-card reveal" style="display:block;">
+        <div class="blog-card__img-wrap">
+          {% if r.get_cover %}
+          <img src="{{ r.get_cover }}" alt="{{ r.title }}" class="blog-card__img" loading="lazy">
+          {% endif %}
+        </div>
+        <div class="blog-card__body">
+          <div class="blog-card__meta">{{ r.published_at|date:"d M Y" }}</div>
+          <h3 class="blog-card__title">{{ r.title }}</h3>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

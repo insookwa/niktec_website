@@ -1,0 +1,518 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Niktec Automation Services LTD — AIoT for Uganda{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__bg"></div>
+  <div class="hero__grid-overlay"></div>
+  <div class="container">
+    <div class="hero__content">
+      <div class="hero__eyebrow">Uganda's Premier AIoT Company</div>
+      <h1 class="hero__title">
+        Smart Technology<br>
+        for <em id="typed">Automation</em>
+      </h1>
+      <p class="hero__desc">
+        We design, supply and install cutting-edge AIoT solutions for schools,
+        businesses and institutions across Uganda — from intelligent CCTV to
+        AI-driven attendance systems.
+      </p>
+      <div class="hero__actions">
+        <a href="#services" class="btn btn-primary">
+          <i class="fas fa-bolt"></i> Explore Services
+        </a>
+        <a href="{% url 'core:contact' %}" class="btn btn-outline" target="_blank">
+          Get a Quote <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+      <div class="hero__stats">
+        <div>
+          <div class="hero__stat-num counter" data-target="100" data-suffix="+">0+</div>
+          <div class="hero__stat-label">Schools Served</div>
+        </div>
+        <div>
+          <div class="hero__stat-num counter" data-target="6" data-suffix="+">0+</div>
+          <div class="hero__stat-label">Years Experience</div>
+        </div>
+        <div>
+          <div class="hero__stat-num counter" data-target="500" data-suffix="+">0+</div>
+          <div class="hero__stat-label">Devices Installed</div>
+        </div>
+        <div>
+          <div class="hero__stat-num counter" data-target="24" data-suffix="/7">0</div>
+          <div class="hero__stat-label">Support</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker__track">
+    {% for item in "12345678"|make_list %}
+    <span class="ticker__item"><span>●</span> CCTV Surveillance</span>
+    <span class="ticker__item"><span>●</span> Facial Recognition Attendance</span>
+    <span class="ticker__item"><span>●</span> Automatic School Bells</span>
+    <span class="ticker__item"><span>●</span> Smart Intercom Systems</span>
+    <span class="ticker__item"><span>●</span> Web Development</span>
+    <span class="ticker__item"><span>●</span> AI Consulting</span>
+    <span class="ticker__item"><span>●</span> Data Analytics</span>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="container">
+    <span class="section-tag">// what we do</span>
+    <h2 class="section-title">AIoT Technologies to Serve<br>Various Industries</h2>
+    <p class="section-sub">Smart, affordable automation solutions built for Uganda's unique environment — reliable during power cuts, accessible upcountry.</p>
+
+    <div class="services-grid">
+      {% if services %}
+        {% for svc in services %}
+        <div class="card service-card reveal">
+          <div class="service-card__icon">
+            <i class="{{ svc.icon }}"></i>
+          </div>
+          <h3 class="service-card__title">{{ svc.title }}</h3>
+          <p class="service-card__desc">{{ svc.description }}</p>
+        </div>
+        {% endfor %}
+      {% else %}
+        <!-- Default services if DB is empty -->
+        <div class="card service-card reveal">
+          <div class="service-card__icon"><i class="fas fa-camera"></i></div>
+          <h3 class="service-card__title">CCTV Cameras</h3>
+          <p class="service-card__desc">AI-powered CCTV cameras with real-time analytics, facial recognition, and proactive threat detection. Solar-compatible for upcountry installations.</p>
+        </div>
+        <div class="card service-card reveal">
+          <div class="service-card__icon"><i class="fas fa-bell"></i></div>
+          <h3 class="service-card__title">Automatic School Bells</h3>
+          <p class="service-card__desc">Trusted suppliers of automatic and manual school bells in Uganda. Our systems run in over 100 schools, adjusting for Uganda's unique school calendar.</p>
+        </div>
+        <div class="card service-card reveal">
+          <div class="service-card__icon"><i class="fas fa-fingerprint"></i></div>
+          <h3 class="service-card__title">Time &amp; Attendance</h3>
+          <p class="service-card__desc">Biometric and facial recognition time &amp; attendance systems for schools and institutions. Works offline with SMS alerts to parents in local languages.</p>
+        </div>
+        <div class="card service-card reveal">
+          <div class="service-card__icon"><i class="fas fa-intercom"></i></div>
+          <h3 class="service-card__title">Smart Intercom Systems</h3>
+          <p class="service-card__desc">Durable intercoms for schools, hospitals and gated communities. Control gates from your mobile — ideal for Uganda's security requirements.</p>
+        </div>
+        <div class="card service-card reveal">
+          <div class="service-card__icon"><i class="fas fa-code"></i></div>
+          <h3 class="service-card__title">Web Development</h3>
+          <p class="service-card__desc">Fast, mobile-friendly websites with USSD integration for reaching parents and customers even without smartphones.</p>
+        </div>
+        <div class="card service-card reveal">
+          <div class="service-card__icon"><i class="fas fa-chart-bar"></i></div>
+          <h3 class="service-card__title">Data Analysis &amp; AI Consulting</h3>
+          <p class="service-card__desc">Dashboards and predictive analytics designed for Ugandan schools and businesses — simple, actionable reports that drive better decisions.</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO / SOLUTIONS -->
+<section class="section section--alt" id="portfolio">
+  <div class="container">
+    <span class="section-tag">// our solutions</span>
+    <h2 class="section-title">Smart Technology for<br>Smarter Institutions</h2>
+    <p class="section-sub">Purpose-built automation products designed to perform reliably in Uganda's conditions.</p>
+
+    <div class="portfolio-grid">
+      {% if portfolio %}
+        {% for item in portfolio %}
+        <div class="card portfolio-card reveal">
+          {% if item.get_image %}
+          <img src="{{ item.get_image }}" alt="{{ item.title }}" class="portfolio-card__img" loading="lazy">
+          {% else %}
+          <div style="aspect-ratio:16/9;background:var(--bg3);display:flex;align-items:center;justify-content:center;">
+            <i class="fas fa-image" style="font-size:2rem;color:var(--text-muted)"></i>
+          </div>
+          {% endif %}
+          <div class="portfolio-card__body">
+            <span class="portfolio-card__cat">{{ item.category }}</span>
+            <h3 class="portfolio-card__title">{{ item.title }}</h3>
+            {% if item.subtitle %}<p style="color:var(--accent);font-family:var(--font-mono);font-size:0.78rem;margin-bottom:10px;">{{ item.subtitle }}</p>{% endif %}
+            <p class="portfolio-card__desc">{{ item.description }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <!-- Static fallback -->
+        {% for sol in solutions_static %}
+        <div class="card portfolio-card reveal">
+          <img src="{{ sol.img }}" alt="{{ sol.title }}" class="portfolio-card__img" loading="lazy">
+          <div class="portfolio-card__body">
+            <span class="portfolio-card__cat">{{ sol.cat }}</span>
+            <h3 class="portfolio-card__title">{{ sol.title }}</h3>
+            <p class="portfolio-card__desc">{{ sol.desc }}</p>
+          </div>
+        </div>
+        {% endfor %}
+        <!-- Manually list since we can't iterate dict in template -->
+        <div class="card portfolio-card reveal">
+          <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=600&q=80" alt="CCTV" class="portfolio-card__img" loading="lazy">
+          <div class="portfolio-card__body">
+            <span class="portfolio-card__cat">Security</span>
+            <h3 class="portfolio-card__title">Intelligent CCTV Surveillance</h3>
+            <p class="portfolio-card__desc">Keep your school, business or organization secure with smart CCTV featuring facial recognition tailored for local conditions. Solar-compatible, works during power cuts.</p>
+          </div>
+        </div>
+        <div class="card portfolio-card reveal">
+          <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80" alt="School" class="portfolio-card__img" loading="lazy">
+          <div class="portfolio-card__body">
+            <span class="portfolio-card__cat">Education Tech</span>
+            <h3 class="portfolio-card__title">AI-Based Time &amp; Attendance</h3>
+            <p class="portfolio-card__desc">Say goodbye to paper registers. Our affordable system tracks students and staff, works offline and sends SMS alerts to parents.</p>
+          </div>
+        </div>
+        <div class="card portfolio-card reveal">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Intercom" class="portfolio-card__img" loading="lazy">
+          <div class="portfolio-card__body">
+            <span class="portfolio-card__cat">Communication</span>
+            <h3 class="portfolio-card__title">Smart Intercom Systems</h3>
+            <p class="portfolio-card__desc">Control school gates or office entries from your mobile phone. Ideal for universities, hospitals and gated communities across Uganda.</p>
+          </div>
+        </div>
+        <div class="card portfolio-card reveal">
+          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&q=80" alt="School Bell" class="portfolio-card__img" loading="lazy">
+          <div class="portfolio-card__body">
+            <span class="portfolio-card__cat">Education</span>
+            <h3 class="portfolio-card__title">Automatic School Bell Systems</h3>
+            <p class="portfolio-card__desc">Perfect timing, zero effort — automatically adjusting for assembly, exam periods, and Uganda's unique school calendar requirements.</p>
+          </div>
+        </div>
+        <div class="card portfolio-card reveal">
+          <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&q=80" alt="Web Dev" class="portfolio-card__img" loading="lazy">
+          <div class="portfolio-card__body">
+            <span class="portfolio-card__cat">Software</span>
+            <h3 class="portfolio-card__title">Custom Web Development</h3>
+            <p class="portfolio-card__desc">Fast, mobile-friendly websites with USSD integration for reaching all parents and customers, even those without smartphones.</p>
+          </div>
+        </div>
+        <div class="card portfolio-card reveal">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80" alt="AI" class="portfolio-card__img" loading="lazy">
+          <div class="portfolio-card__body">
+            <span class="portfolio-card__cat">Analytics</span>
+            <h3 class="portfolio-card__title">Data Analysis &amp; AI Consulting</h3>
+            <p class="portfolio-card__desc">Dashboards designed for Ugandan schools and businesses. We analyze your data to predict trends, optimize resources, and ensure compliance.</p>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section section--dark" id="projects">
+  <div class="container">
+    <span class="section-tag">// case studies</span>
+    <h2 class="section-title">Clients Who've Trusted Us</h2>
+    <p class="section-sub">Real projects, real impact across schools and institutions in Uganda.</p>
+
+    <div class="projects-carousel">
+      {% if projects %}
+        {% for p in projects %}
+        <div class="card project-card reveal">
+          {% if p.get_image %}
+          <img src="{{ p.get_image }}" alt="{{ p.client }}" class="project-card__img" loading="lazy">
+          {% else %}
+          <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80" alt="{{ p.client }}" class="project-card__img" loading="lazy">
+          {% endif %}
+          <div class="project-card__overlay">
+            <span class="project-card__cat">{{ p.category }}</span>
+            <h3 class="project-card__client">{{ p.client }}</h3>
+            <p class="project-card__desc">{{ p.description }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="card project-card reveal">
+          <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=600&q=80" alt="Kira" class="project-card__img" loading="lazy">
+          <div class="project-card__overlay">
+            <span class="project-card__cat">CCTV Cameras</span>
+            <h3 class="project-card__client">Kira Secondary School</h3>
+            <p class="project-card__desc">Installation of over 25 CCTV cameras covering the school perimeter, compound, hallways and classrooms.</p>
+          </div>
+        </div>
+        <div class="card project-card reveal">
+          <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80" alt="Midland" class="project-card__img" loading="lazy">
+          <div class="project-card__overlay">
+            <span class="project-card__cat">CCTV Cameras</span>
+            <h3 class="project-card__client">Midland High School Kawempe</h3>
+            <p class="project-card__desc">20+ cameras on buildings and poles for a 360° view of the entire school — classroom blocks, perimeter and beyond.</p>
+          </div>
+        </div>
+        <div class="card project-card reveal">
+          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&q=80" alt="Kitala" class="project-card__img" loading="lazy">
+          <div class="project-card__overlay">
+            <span class="project-card__cat">Time &amp; Attendance</span>
+            <h3 class="project-card__client">Kitala Senior Secondary School</h3>
+            <p class="project-card__desc">Facial recognition time &amp; attendance system for both teachers and students — accurate, fast, and contactless.</p>
+          </div>
+        </div>
+        <div class="card project-card reveal">
+          <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&q=80" alt="Entebbe" class="project-card__img" loading="lazy">
+          <div class="project-card__overlay">
+            <span class="project-card__cat">Time &amp; Attendance</span>
+            <h3 class="project-card__client">Entebbe Secondary School</h3>
+            <p class="project-card__desc">With over 2,000 students, our facial recognition system logs staff and students daily, producing reports for every department.</p>
+          </div>
+        </div>
+        <div class="card project-card reveal">
+          <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=600&q=80" alt="Bweyogerere" class="project-card__img" loading="lazy">
+          <div class="project-card__overlay">
+            <span class="project-card__cat">Time &amp; Attendance</span>
+            <h3 class="project-card__client">Bweyogerere Senior Secondary</h3>
+            <p class="project-card__desc">Contactless time &amp; attendance system for students and staff — quick, efficient, and built for high-volume schools.</p>
+          </div>
+        </div>
+        <div class="card project-card reveal" style="display:flex;align-items:center;justify-content:center;min-height:280px;background:linear-gradient(135deg,rgba(0,212,255,0.05),rgba(255,107,0,0.05));">
+          <div style="text-align:center;padding:40px;">
+            <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--accent);letter-spacing:0.15em;margin-bottom:12px;">JOIN OUR CLIENTS</div>
+            <h3 style="font-family:var(--font-head);font-size:1.4rem;font-weight:800;margin-bottom:16px;">Be Part of<br>Our Story!</h3>
+            <a href="{% url 'core:contact' %}" class="btn btn-primary" target="_blank">Get Started</a>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT UPDATES -->
+{% if updates %}
+<section class="section">
+  <div class="container">
+    <span class="section-tag">// latest updates</span>
+    <h2 class="section-title">Project Updates</h2>
+    <p class="section-sub">Stay informed on what's happening across our installations.</p>
+    <div class="updates-grid">
+      {% for update in updates %}
+      <div class="card update-card reveal">
+        <span class="update-card__date">{{ update.date|date:"d M Y" }}</span>
+        <span class="tag update-card__project">{{ update.project_name }}</span>
+        <h3 class="update-card__title">{{ update.title }}</h3>
+        <p class="update-card__content">{{ update.content|truncatewords:30 }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- BLOG PREVIEW -->
+{% if recent_posts %}
+<section class="section section--alt">
+  <div class="container">
+    <span class="section-tag">// knowledge base</span>
+    <h2 class="section-title">From Our Blog</h2>
+    <p class="section-sub">Insights on AIoT, security, and technology for Uganda.</p>
+    <div class="blog-grid">
+      {% for post in recent_posts %}
+      <a href="{% url 'blog:detail' post.slug %}" class="card blog-card reveal" style="display:block;">
+        <div class="blog-card__img-wrap">
+          {% if post.get_cover %}
+          <img src="{{ post.get_cover }}" alt="{{ post.title }}" class="blog-card__img" loading="lazy">
+          {% else %}
+          <div style="width:100%;height:100%;background:var(--bg2);display:flex;align-items:center;justify-content:center;">
+            <i class="fas fa-newspaper" style="font-size:2rem;color:var(--text-muted)"></i>
+          </div>
+          {% endif %}
+        </div>
+        <div class="blog-card__body">
+          {% if post.category %}<span class="tag" style="margin-bottom:10px;display:inline-block;">{{ post.category.name }}</span>{% endif %}
+          <div class="blog-card__meta">
+            <span>{{ post.published_at|date:"d M Y" }}</span>
+            <span>·</span>
+            <span>{{ post.views }} views</span>
+          </div>
+          <h3 class="blog-card__title">{{ post.title }}</h3>
+          <p class="blog-card__excerpt">{{ post.excerpt|truncatewords:20 }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <a href="{% url 'blog:list' %}" class="btn btn-outline">View All Posts <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- SHOP FEATURED -->
+{% if featured_products %}
+<section class="section">
+  <div class="container">
+    <span class="section-tag">// our shop</span>
+    <h2 class="section-title">Featured Products</h2>
+    <p class="section-sub">Buy Niktec-recommended tech products directly online.</p>
+    <div class="shop-grid">
+      {% for product in featured_products %}
+      <div class="card product-card reveal">
+        <div class="product-card__img-wrap">
+          {% if product.get_image %}
+          <img src="{{ product.get_image }}" alt="{{ product.name }}" class="product-card__img" loading="lazy">
+          {% else %}
+          <div style="width:100%;height:100%;background:var(--bg2);display:flex;align-items:center;justify-content:center;aspect-ratio:1;">
+            <i class="fas fa-box" style="font-size:2.5rem;color:var(--text-muted)"></i>
+          </div>
+          {% endif %}
+          {% if product.on_sale %}<div class="product-card__badge"><span class="tag tag--orange">SALE</span></div>{% endif %}
+        </div>
+        <div class="product-card__body">
+          {% if product.category %}<span class="product-card__cat">{{ product.category.name }}</span>{% endif %}
+          <h3 class="product-card__name">{{ product.name }}</h3>
+          <div class="product-card__price">
+            <span class="current">UGX {{ product.current_price|floatformat:0 }}</span>
+            {% if product.on_sale %}<span class="original">{{ product.price|floatformat:0 }}</span>{% endif %}
+          </div>
+          <div class="product-card__actions">
+            <a href="{% url 'shop:detail' product.slug %}" class="btn btn-outline" style="flex:1;justify-content:center;font-size:0.75rem;padding:10px;">Details</a>
+            <a href="{{ product.whatsapp_url }}" class="btn btn-primary" style="flex:1;justify-content:center;font-size:0.75rem;padding:10px;" target="_blank">
+              <i class="fab fa-whatsapp"></i> Order
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <a href="{% url 'shop:list' %}" class="btn btn-outline">Browse All Products <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- TEAM -->
+<section class="section section--dark" id="team">
+  <div class="container">
+    <span class="section-tag">// the people</span>
+    <h2 class="section-title">Our Amazing Team</h2>
+    <p class="section-sub">A passionate team of Ugandan engineers, developers and support specialists.</p>
+    <div class="team-grid">
+      {% if team %}
+        {% for member in team %}
+        <div class="card team-card reveal">
+          {% if member.get_photo and 'default' not in member.get_photo %}
+          <img src="{{ member.get_photo }}" alt="{{ member.name }}" class="team-card__avatar" style="display:block;">
+          {% else %}
+          <div class="team-card__avatar"><i class="fas fa-user"></i></div>
+          {% endif %}
+          <h3 class="team-card__name">{{ member.name }}</h3>
+          <div class="team-card__role">{{ member.role }}</div>
+          <div class="team-card__social">
+            {% if member.linkedin %}<a href="{{ member.linkedin }}" target="_blank"><i class="fab fa-linkedin"></i></a>{% endif %}
+            {% if member.twitter %}<a href="{{ member.twitter }}" target="_blank"><i class="fab fa-twitter"></i></a>{% endif %}
+            {% if member.email %}<a href="mailto:{{ member.email }}"><i class="fas fa-envelope"></i></a>{% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="card team-card reveal">
+          <div class="team-card__avatar"><i class="fas fa-user"></i></div>
+          <h3 class="team-card__name">Christopher Mubiru</h3>
+          <div class="team-card__role">Electronics Engineer</div>
+          <div class="team-card__social">
+            <a href="#!"><i class="fab fa-linkedin"></i></a>
+            <a href="#!"><i class="fab fa-twitter"></i></a>
+            <a href="mailto:info@niktecautomations.com"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+        <div class="card team-card reveal">
+          <div class="team-card__avatar"><i class="fas fa-user"></i></div>
+          <h3 class="team-card__name">Tony Okello</h3>
+          <div class="team-card__role">Telecom Engineer</div>
+          <div class="team-card__social">
+            <a href="#!"><i class="fab fa-linkedin"></i></a>
+            <a href="#!"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <div class="card team-card reveal">
+          <div class="team-card__avatar"><i class="fas fa-user"></i></div>
+          <h3 class="team-card__name">Catherine Nakigude</h3>
+          <div class="team-card__role">Civil Engineer</div>
+          <div class="team-card__social">
+            <a href="#!"><i class="fab fa-linkedin"></i></a>
+            <a href="#!"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <div class="card team-card reveal" style="justify-content:center;padding:40px;">
+          <div style="font-size:2rem;margin-bottom:16px;">🇺🇬</div>
+          <p style="color:var(--text-muted);font-size:0.88rem;text-align:center;line-height:1.7;">
+            At Niktec Uganda, we are more than just a tech company — a passionate team dedicated to building automation solutions that truly work for our local market.
+          </p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners section--alt">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:40px;">
+      <span class="section-tag" style="display:block;text-align:center;">// technology partners</span>
+      <h3 style="font-family:var(--font-head);font-size:1.4rem;font-weight:700;color:var(--text-muted);">Built on World-Class Tech</h3>
+    </div>
+    <div class="partners__list">
+      <div class="partners__item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Hikvision_logo.svg/960px-Hikvision_logo.svg.png" alt="Hikvision">
+      </div>
+      <div class="partners__item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Python_logo_and_wordmark.svg/486px-Python_logo_and_wordmark.svg.png" alt="Python">
+      </div>
+      <div class="partners__item">
+        <img src="https://upload.wikimedia.org/wikipedia/ru/thumb/6/62/MySQL.svg/184px-MySQL.svg.png" alt="MySQL">
+      </div>
+      <div class="partners__item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/OpenAI_Logo.svg/512px-OpenAI_Logo.svg.png" alt="OpenAI">
+      </div>
+      <div class="partners__item">
+        <img src="https://upload.wikimedia.org/wikipedia/ru/thumb/3/39/Java_logo.svg/234px-Java_logo.svg.png" alt="Java">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT STRIP -->
+<section class="section">
+  <div class="container">
+    <div class="contact-strip">
+      <div>
+        <h2 class="contact-strip__title">Ready to automate<br>your institution?</h2>
+        <p class="contact-strip__sub">Get a free consultation and custom quote for your school or business.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;min-width:200px;">
+        <a href="{% url 'core:contact' %}" class="btn btn-primary" target="_blank">
+          <i class="fas fa-paper-plane"></i> Send Us a Message
+        </a>
+        <a href="https://wa.me/256772627002?text=Hello%20Niktec%20Uganda,%20I%20need%20information%20about..." class="btn btn-outline" target="_blank">
+          <i class="fab fa-whatsapp"></i> WhatsApp Us
+        </a>
+        <a href="tel:+256772627002" class="btn btn-outline">
+          <i class="fas fa-phone"></i> +256 772 627002
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="contact-map">
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3989.700233302603!2d32.605758!3d0.440822!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177db9102f328707%3A0x43ca1acd02a6775!2sNiktec%20Automation%20Services%20Limited!5e0!3m2!1sru!2sru!4v1753286395483!5m2!1sru!2sru"
+    loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Niktec Office Location">
+  </iframe>
+</div>
+
+{% endblock %}

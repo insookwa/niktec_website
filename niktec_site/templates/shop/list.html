@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Shop — Niktec Automation Services{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <div class="container" style="position:relative;z-index:2;">
+    <div class="breadcrumb">
+      <a href="/">Home</a> <span>/</span> Shop
+    </div>
+    <span class="section-tag">// niktec shop</span>
+    <h1 class="section-title">Buy Niktec Products</h1>
+    <p class="section-sub">Security cameras, attendance devices, school bells and more — delivered across Uganda. Order via WhatsApp for fastest service.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <!-- Search bar -->
+    <form method="get" class="search-bar">
+      <input type="text" name="q" placeholder="Search products..." value="{{ search|default:'' }}">
+      <button type="submit"><i class="fas fa-search"></i></button>
+    </form>
+
+    <div class="shop-layout">
+      <!-- Sidebar -->
+      <aside class="filter-panel">
+        <h3>Categories</h3>
+        <ul>
+          <li><a href="{% url 'shop:list' %}" class="{% if not active_cat %}active{% endif %}">All Products</a></li>
+          {% for cat in categories %}
+          <li>
+            <a href="?category={{ cat.slug }}" class="{% if active_cat == cat.slug %}active{% endif %}">
+              {{ cat.name }}
+              <span style="font-family:var(--font-mono);font-size:0.65rem;">{{ cat.products.count }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+
+        <div style="margin-top:32px;padding-top:24px;border-top:1px solid var(--border);">
+          <h3>Order via WhatsApp</h3>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;">
+            Contact us directly for bulk orders, custom installations, or payment plans.
+          </p>
+          <a href="https://wa.me/256772627002" class="btn btn-primary" style="width:100%;justify-content:center;" target="_blank">
+            <i class="fab fa-whatsapp"></i> +256 772 627002
+          </a>
+        </div>
+      </aside>
+
+      <!-- Products -->
+      <div>
+        {% if products %}
+        <div class="shop-grid">
+          {% for product in products %}
+          <div class="card product-card reveal">
+            <div class="product-card__img-wrap">
+              {% if product.get_image %}
+              <img src="{{ product.get_image }}" alt="{{ product.name }}" class="product-card__img" loading="lazy">
+              {% else %}
+              <div style="width:100%;aspect-ratio:1;background:var(--bg2);display:flex;align-items:center;justify-content:center;">
+                <i class="fas fa-box" style="font-size:3rem;color:var(--text-muted)"></i>
+              </div>
+              {% endif %}
+              {% if product.on_sale %}<div class="product-card__badge"><span class="tag tag--orange">SALE</span></div>{% endif %}
+              {% if product.stock == 0 %}<div class="product-card__badge" style="top:auto;bottom:12px;"><span class="tag">Out of Stock</span></div>{% endif %}
+            </div>
+            <div class="product-card__body">
+              {% if product.category %}<span class="product-card__cat">{{ product.category.name }}</span>{% endif %}
+              <h3 class="product-card__name">{{ product.name }}</h3>
+              <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:12px;">{{ product.short_description|default:product.description|truncatewords:12 }}</p>
+              <div class="product-card__price">
+                <span class="current">UGX {{ product.current_price|floatformat:0 }}</span>
+                {% if product.on_sale %}
+                <span class="original">{{ product.price|floatformat:0 }}</span>
+                {% endif %}
+              </div>
+              <div class="product-card__actions">
+                <a href="{% url 'shop:detail' product.slug %}" class="btn btn-outline" style="flex:1;justify-content:center;font-size:0.73rem;padding:9px 8px;">View</a>
+                {% if product.stock > 0 %}
+                <a href="{{ product.whatsapp_url }}" class="btn btn-primary" style="flex:1;justify-content:center;font-size:0.73rem;padding:9px 8px;" target="_blank">
+                  <i class="fab fa-whatsapp"></i> Order
+                </a>
+                {% else %}
+                <span class="btn btn-outline" style="flex:1;justify-content:center;font-size:0.73rem;padding:9px 8px;opacity:0.4;cursor:not-allowed;">Out of Stock</span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div style="text-align:center;padding:80px 0;">
+          <i class="fas fa-store" style="font-size:3rem;color:var(--text-muted);margin-bottom:24px;display:block;"></i>
+          <h3 style="font-family:var(--font-head);font-weight:700;margin-bottom:12px;">
+            {% if search %}No products matching "{{ search }}"{% else %}No products yet{% endif %}
+          </h3>
+          <p style="color:var(--text-muted);margin-bottom:24px;">
+            {% if search %}Try a different search term or browse all categories.{% else %}Products are being added — check back soon.{% endif %}
+          </p>
+          <a href="https://wa.me/256772627002" class="btn btn-primary" target="_blank">
+            <i class="fab fa-whatsapp"></i> Ask us on WhatsApp
+          </a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
