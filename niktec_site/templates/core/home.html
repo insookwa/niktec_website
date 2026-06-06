@@ -164,7 +164,7 @@
       {% else %}
         <div class="card portfolio-card reveal">
           <div class="portfolio-card__img-wrap">
-            <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=640&q=80" alt="CCTV" class="portfolio-card__img" loading="lazy">
+            <img src="{% static 'img/closed-circuit-security-cameras.jpg' %}" alt="CCTV" class="portfolio-card__img" loading="lazy">
           </div>
           <div class="portfolio-card__body">
             <span class="portfolio-card__cat">Security</span>
@@ -174,7 +174,7 @@
         </div>
         <div class="card portfolio-card reveal">
           <div class="portfolio-card__img-wrap">
-            <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=640&q=80" alt="Attendance" class="portfolio-card__img" loading="lazy">
+            <img src="{% static 'img/time_and_attendence.jpeg' %}" alt="Attendance" class="portfolio-card__img" loading="lazy">
           </div>
           <div class="portfolio-card__body">
             <span class="portfolio-card__cat">Education Tech</span>
@@ -184,7 +184,7 @@
         </div>
         <div class="card portfolio-card reveal">
           <div class="portfolio-card__img-wrap">
-            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=640&q=80" alt="Intercom" class="portfolio-card__img" loading="lazy">
+            <img src="{% static 'img/intercoms.jpg' %}" alt="Intercom" class="portfolio-card__img" loading="lazy">
           </div>
           <div class="portfolio-card__body">
             <span class="portfolio-card__cat">Communication</span>
@@ -194,7 +194,7 @@
         </div>
         <div class="card portfolio-card reveal">
           <div class="portfolio-card__img-wrap">
-            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=640&q=80" alt="Bell" class="portfolio-card__img" loading="lazy">
+            <img src="{% static 'img/automatic-school-bell-and-siren-291.jpg' %}" alt="Bell" class="portfolio-card__img" loading="lazy">
           </div>
           <div class="portfolio-card__body">
             <span class="portfolio-card__cat">Education</span>
@@ -241,7 +241,7 @@
           {% if p.get_image %}
           <img src="{{ p.get_image }}" alt="{{ p.client }}" class="project-card__img" loading="lazy">
           {% else %}
-          <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80" alt="{{ p.client }}" class="project-card__img" loading="lazy">
+          <img src="{% static 'img/closed-circuit-security-cameras.jpg' %}" alt="{{ p.client }}" class="project-card__img" loading="lazy">
           {% endif %}
           <div class="project-card__overlay">
             <span class="project-card__cat">{{ p.category }}</span>
@@ -252,7 +252,7 @@
         {% endfor %}
       {% else %}
         <div class="card project-card reveal">
-          <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=600&q=80" alt="Kira" class="project-card__img" loading="lazy">
+          <img src="{% static 'img/closed-circuit-security-cameras.jpg' %}" alt="Kira" class="project-card__img" loading="lazy">
           <div class="project-card__overlay">
             <span class="project-card__cat">CCTV Cameras</span>
             <h3 class="project-card__client">Kira Secondary School</h3>
