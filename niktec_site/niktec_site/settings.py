@@ -54,7 +54,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'niktec_db',
         'USER': 'niktec_user',
-        'PASSWORD': 'your_password_here',
+        'PASSWORD': 'Ravens6201',
         'HOST': 'localhost',
         'PORT': '3306',
         'OPTIONS': {
